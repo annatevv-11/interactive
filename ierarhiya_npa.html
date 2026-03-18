@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Иерархия НПА РФ</title>
+
+<style>
+
+:root{
+--violet-dark:#3A1F5D;
+--violet:#5A3EA6;
+--violet-light:#7B5CD6;
+--text:#2F2F2F;
+--bg:#F7F9FC;
+--active:#ECE7FF;
+--border:#D6CCFF;
+}
+
+body{
+margin:0;
+font-family:system-ui;
+background:var(--bg);
+color:var(--text);
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:40px 20px;
+}
+
+h1{
+text-align:center;
+margin-bottom:40px;
+}
+
+/* УРОВНИ */
+
+.card{
+border-radius:16px;
+padding:20px;
+color:white;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+transition:.25s;
+}
+
+.card:hover{
+transform:translateY(-2px);
+}
+
+.federal{background:var(--violet-dark);}
+.regional{background:var(--violet);}
+.municipal{background:var(--violet-light);}
+
+.content{
+display:none;
+background:white;
+border-radius:12px;
+margin-bottom:20px;
+overflow:hidden;
+}
+
+.content.open{
+display:block;
+}
+
+/* НПА */
+
+.npa{
+padding:14px 18px;
+border-bottom:1px solid #eee;
+cursor:pointer;
+transition:.2s;
+position:relative;
+}
+
+.npa:hover{
+background:#f5f3fb;
+}
+
+/* АКТИВНЫЙ НПА */
+
+.npa.active{
+background:var(--active);
+border-left:4px solid var(--violet);
+font-weight:500;
+}
+
+/* ОПИСАНИЕ */
+
+.desc{
+display:none;
+font-size:14px;
+color:#555;
+padding:12px 18px;
+background:#faf9ff;
+border-bottom:1px solid #eee;
+}
+
+.desc.open{
+display:block;
+}
+
+/* стрелка */
+
+.arrow{
+transition:.3s;
+}
+
+.rotate{
+transform:rotate(180deg);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Иерархия нормативных правовых актов РФ</h1>
+
+<!-- ФЕДЕРАЛЬНЫЙ -->
+<div class="card federal">
+<span>Федеральный уровень</span>
+<span class="arrow">▾</span>
+</div>
+
+<div class="content">
+
+<div class="npa">Конституция РФ</div>
+<div class="desc">Основы конституционного строя, права человека и система власти</div>
+
+<div class="npa">Международные договоры РФ</div>
+<div class="desc">Международные обязательства и правила, действующие в России</div>
+
+<div class="npa">Федеральные конституционные законы</div>
+<div class="desc">Ключевые вопросы государственного устройства</div>
+
+<div class="npa">Федеральные законы</div>
+<div class="desc">Регулирование основных сфер общественной жизни</div>
+
+<div class="npa">Указы Президента РФ</div>
+<div class="desc">Стратегические и управленческие решения</div>
+
+<div class="npa">Постановления Правительства РФ</div>
+<div class="desc">Исполнение законов и организация исполнительной власти</div>
+
+<div class="npa">НПА федеральных органов исполнительной власти</div>
+<div class="desc">Обеспечивают контроль, выборные процедуры и специальные функции МСУ</div>
+
+</div>
+
+<!-- РЕГИОН -->
+<div class="card regional">
+<span>Региональный уровень</span>
+<span class="arrow">▾</span>
+</div>
+
+<div class="content">
+
+<div class="npa">Конституции / уставы субъектов РФ</div>
+<div class="desc">Устройство региона и система органов власти</div>
+
+<div class="npa">Законы субъектов РФ</div>
+<div class="desc">Регулирование региональных вопросов</div>
+
+<div class="npa">Акты высшего должностного лица</div>
+<div class="desc">Управление регионом</div>
+
+<div class="npa">Постановления правительства субъекта</div>
+<div class="desc">Исполнение региональных законов</div>
+
+<div class="npa">НПА органов исполнительной власти субъекта РФ</div>
+<div class="desc">Детализируют законы и устанавливают ведомственные правила</div>
+
+</div>
+
+<!-- МУНИЦИПАЛЬНЫЙ -->
+<div class="card municipal">
+<span>Муниципальный уровень</span>
+<span class="arrow">▾</span>
+</div>
+
+<div class="content">
+
+<div class="npa">Устав муниципального образования</div>
+<div class="desc">Структура МСУ и вопросы местного значения</div>
+
+<div class="npa">Решения представительного органа</div>
+<div class="desc">Основные правила муниципалитета</div>
+
+<div class="npa">НПА главы муниципального образования</div>
+<div class="desc">Управленческие решения</div>
+
+<div class="npa">НПА местной администрации</div>
+<div class="desc">Реализация полномочий</div>
+
+<div class="npa">НПА иных органов МСУ</div>
+<div class="desc">Отраслевые и специальные вопросы</div>
+
+</div>
+
+</div>
+
+<script>
+
+// уровни
+document.querySelectorAll(".card").forEach(card=>{
+card.addEventListener("click",()=>{
+const content = card.nextElementSibling
+const arrow = card.querySelector(".arrow")
+
+content.classList.toggle("open")
+arrow.classList.toggle("rotate")
+})
+})
+
+// логика "один открыт"
+document.querySelectorAll(".content").forEach(content=>{
+const npas = content.querySelectorAll(".npa")
+
+npas.forEach(item=>{
+item.addEventListener("click",(e)=>{
+e.stopPropagation()
+
+// закрываем все в этом уровне
+npas.forEach(n=>{
+n.classList.remove("active")
+n.nextElementSibling.classList.remove("open")
+})
+
+// открываем текущий
+item.classList.add("active")
+item.nextElementSibling.classList.add("open")
+
+})
+})
+})
+
+</script>
+
+</body>
+</html>
